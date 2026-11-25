@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 public class Movimentacao {
     Integer idMovimentacao;
     Integer idProduto;
+    String nmProduto;
     String tpMovimentacao;
     Integer qtMovimentacao;
     LocalDateTime dtMovimentacao;
@@ -67,9 +68,17 @@ public class Movimentacao {
         this.dtMovimentacao = dtMovimentacao;
     }
 
+    public String getNmProduto() {
+        return nmProduto;
+    }
+
+    public void setNmProduto(String nmProduto) {
+        this.nmProduto = nmProduto;
+    }
+
     @Override
     public String toString() {
-        return String.format("ID: %-2d | Produto: %-5.60s | Tipo: %-5.20s | Quantidade: %-2d | Data: %-5.20s", idMovimentacao, idProduto, tpMovimentacao, qtMovimentacao, dtMovimentacao);
+        return String.format("ID: %-2d | Produto: %-5.60s | Tipo: %-3s | Quantidade: %-2d | Data: %-5.20s", idMovimentacao, nmProduto, tpMovimentacao, qtMovimentacao, dtMovimentacao);
     }
 
 

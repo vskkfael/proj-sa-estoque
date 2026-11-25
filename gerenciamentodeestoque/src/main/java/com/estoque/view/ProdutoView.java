@@ -1,18 +1,23 @@
 package com.estoque.view;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Scanner;
 
+import com.estoque.controller.MovimentacaoController;
 import com.estoque.controller.ProdutoController;
 import com.estoque.model.Produto;
 
 public class ProdutoView {
+    private final MovimentacaoController controllerMove;
     private final ProdutoController controller;
     private final Scanner scanner;
 
     public ProdutoView() {
         this.controller = new ProdutoController();
+        this.controllerMove = new MovimentacaoController();
         this.scanner = new Scanner(System.in, "UTF-8");
     }
 
@@ -62,7 +67,7 @@ public class ProdutoView {
         System.out.print("Quantidade: ");
         int quantidade = Integer.parseInt(scanner.nextLine());
 
-            controller.cadastrarProduto(categoria, fornecedor, produto, quantidade);
+        controller.cadastrarProduto(categoria, fornecedor, produto, quantidade);
         System.out.println("Produto cadastrado com sucesso!");
    }
 

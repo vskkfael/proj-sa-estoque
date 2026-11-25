@@ -34,7 +34,7 @@ public class MovimentacaoDAO {
     public List<Movimentacao> listarTodos() {
     List<Movimentacao> movimentacao = new ArrayList<>();
 
-    String sql = "SELECT * FROM tb_sge_movimentacao";
+    String sql = "SELECT * FROM vw_move_produto ORDER BY nm_produto";
 
                 try (Connection conn = ConnectionFactory.getConnection();
                     PreparedStatement ps = conn.prepareStatement(sql);
@@ -44,6 +44,7 @@ public class MovimentacaoDAO {
                         Movimentacao m = new Movimentacao();
                         m.setIdMovimentacao(rs.getInt("id_movimentacao"));
                         m.setIdProduto(rs.getInt("id_produto"));
+                        m.setNmProduto(rs.getString("nm_produto"));
                         m.setTpMovimentacao(rs.getString("tp_movimentacao"));
                         m.setQtMovimentacao(rs.getInt("qt_movimentacao"));
                         m.setDtMovimentacao(rs.getObject("dt_movimentacao", LocalDateTime.class));
