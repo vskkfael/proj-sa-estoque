@@ -124,7 +124,6 @@ public class ProdutoDAO {
     }
 }
            
-
     public Produto buscarPorID(int id) throws SQLException {
         Produto p = null;
         
@@ -150,5 +149,17 @@ public class ProdutoDAO {
 
         }
         return p;
+    }
+
+    public boolean separarPedido(Produto produto, int quantidade) throws SQLException {
+
+        String sql = "UPDATE tb_sge_produto SET qt_estoque_min = qt_estoque_min - ? WHERE id_produto = ?";
+
+        try(Connection conn = ConnectionFactory.getConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+                stmt.setInt(1, quantidade);
+                stmt.setInt(2, produto.getIdProduto());
+                return stmt.executeUpdate() > 0;
+            }
     }
 }
