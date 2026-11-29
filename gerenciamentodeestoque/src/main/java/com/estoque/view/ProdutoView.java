@@ -31,6 +31,9 @@ public class ProdutoView {
                 System.out.println("3. Atualizar Produtos");
                 System.out.println("4. Excluir Produto");
                 System.out.println("5. Buscar por ID");
+            System.out.println("========== MÉTODOS ==========");
+                System.out.println("6. Adicionar Quantidades");
+                System.out.println("7. Remover Quantidades");
                 System.out.println("0. Sair");
                 System.out.print("Escolha uma opção: ");
         
@@ -42,6 +45,9 @@ public class ProdutoView {
                     case 3 -> atualizar();
                     case 4 -> excluir();
                     case 5 -> buscarId(opcao);
+
+                    case 6 -> adicionarQtd();
+                    case 7 -> removerQtd();
                     case 0 -> System.out.println("Saindo do sistema...");
                     default -> System.out.println("Opção inválida! Tente novamente!");
                 }
@@ -148,5 +154,45 @@ public class ProdutoView {
         }
         
         controller.buscarPorID(idBusca);
+    }
+
+    public void removerQtd() throws SQLException {
+        System.out.println("\n--- Remover Quantidade ---");
+        System.out.print("Produto: ");
+        int id = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Quantidade à ser removida: ");
+        int qtRemove = Integer.parseInt(scanner.nextLine());
+
+        Produto produto = new Produto();
+        produto.setIdProduto(id);
+
+        boolean sucesso = controller.removerQtd(produto, qtRemove);
+
+        if(sucesso) {
+            System.out.println("Quantidade removida com sucesso!");
+        } else {
+            System.out.println("Erro ao remover quantidade desejada.");
+        }
+    }
+
+    public void adicionarQtd() throws SQLException {
+        System.out.println("\n--- Adicionar Quantidade ---");
+        System.out.print("Produto: ");
+        int id = Integer.parseInt(scanner.nextLine());
+
+        System.out.print("Quantidade à adicionar: ");
+        int qtAdicionar = Integer.parseInt(scanner.nextLine());
+
+        Produto produto = new Produto();
+        produto.setIdProduto(id);
+
+        boolean sucesso = controller.adicionarQtd(produto, qtAdicionar);
+
+        if(sucesso) {
+            System.out.println("Valor adicionado com sucesso!");
+        } else {
+            System.out.println("Erro ao adicionar valor!");
+        }
     }
 }
