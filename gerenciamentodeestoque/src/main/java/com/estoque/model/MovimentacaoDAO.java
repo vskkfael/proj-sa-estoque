@@ -31,7 +31,7 @@ public class MovimentacaoDAO {
             }
     }
 
-    public List<Movimentacao> listarTodos() {
+    public List<Movimentacao> listarTodos() throws SQLException {
     List<Movimentacao> movimentacao = new ArrayList<>();
 
     String sql = "SELECT * FROM vw_move_produto ORDER BY nm_produto";
@@ -45,11 +45,11 @@ public class MovimentacaoDAO {
                         m.setIdMovimentacao(rs.getInt("id_movimentacao"));
                         m.setIdProduto(rs.getInt("id_produto"));
                         m.setNmProduto(rs.getString("nm_produto"));
+                        m.setValorTotal(rs.getInt("qt_estoque_min"));
                         m.setTpMovimentacao(rs.getString("tp_movimentacao"));
                         m.setQtMovimentacao(rs.getInt("qt_movimentacao"));
                         m.setDtMovimentacao(rs.getObject("dt_movimentacao", LocalDateTime.class));
                         movimentacao.add(m);
-
                     }
 
                 } catch (SQLException e) {
