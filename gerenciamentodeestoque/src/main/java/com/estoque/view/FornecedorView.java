@@ -97,6 +97,7 @@ public class FornecedorView {
 
         System.out.print("Novo Telefone (" + fornecedorExistente.getNumTel() + "): ");
         String numTelefone = scanner.nextLine();
+        if(numTelefone.isBlank()) numTelefone = fornecedorExistente.getNumTel();
 
         // Condicional para verificar o tamanho do telefone.
         String contato;
@@ -104,13 +105,13 @@ public class FornecedorView {
             contato = fornecedorExistente.getNumTel();
         } else {
             contato = numTelefone.replaceAll("\\D", "");
-            if(contato.length() <= 10 || contato.length() > 11) {
+            if(contato.length() < 10 || contato.length() > 11) {
                 System.out.println("Erro: Digite um telefone válido (DDD + número).");
                 return;
             }
         }
 
-        boolean sucesso = controller.atualizarFornecedor(id, razaoSocial, numCNPJ, numCNPJ);
+        boolean sucesso = controller.atualizarFornecedor(id, razaoSocial, numCNPJ, numTelefone);
         if(sucesso) {
             System.out.println("Fornecedor atualizado com sucesso!");
         } else {

@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.estoque.util.ConnectionFactory;
-import com.mysql.cj.x.protobuf.MysqlxPrepare.Prepare;
 
 public class ProdutoDAO {
     public static void salvar(Produto produto) throws SQLException {
