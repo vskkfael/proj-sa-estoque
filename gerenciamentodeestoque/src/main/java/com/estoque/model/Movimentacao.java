@@ -6,6 +6,7 @@ public class Movimentacao {
     Integer idMovimentacao;
     Integer idProduto;
     String nmProduto;
+    Integer valorTotal;
     String tpMovimentacao;
     Integer qtMovimentacao;
     LocalDateTime dtMovimentacao;
@@ -76,11 +77,16 @@ public class Movimentacao {
         this.nmProduto = nmProduto;
     }
 
-    @Override
-    public String toString() {
-        return String.format("ID: %-2d | Produto: %-5.60s | Tipo: %-3s | Quantidade: %-2d | Data: %-5.20s", idMovimentacao, nmProduto, tpMovimentacao, qtMovimentacao, dtMovimentacao);
+    public Integer getValorTotal() {
+        return valorTotal;
     }
 
+    public void setValorTotal(Integer valorTotal) {
+        this.valorTotal = valorTotal;
+    }
 
-
+    @Override
+    public String toString() {
+        return String.format("ID: %-2d | Produto: %-5.60s | Tipo: %-3s | Quantidade: %-2d | Estoque Atual: %-5d | Data: %-5.20s", idMovimentacao, nmProduto, tpMovimentacao, qtMovimentacao, valorTotal, dtMovimentacao);
+    }
 }
