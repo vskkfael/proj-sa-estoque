@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.estoque.util.ConnectionFactory;
+import com.mysql.cj.x.protobuf.MysqlxPrepare.Prepare;
 
 public class ProdutoDAO {
     public static void salvar(Produto produto) throws SQLException {
@@ -151,15 +152,70 @@ public class ProdutoDAO {
         return p;
     }
 
-    public boolean separarPedido(Produto produto, int quantidade) throws SQLException {
+    public boolean removerQtd(Produto produto, int quantidade) throws SQLException {
 
+        String sqlMove = "INSERT INTO tb_sge_movimentacao(id_produto, tp_movimentacao, qt_movimentacao) VALUES (?, 'S', ?)";
         String sql = "UPDATE tb_sge_produto SET qt_estoque_min = qt_estoque_min - ? WHERE id_produto = ?";
 
-        try(Connection conn = ConnectionFactory.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try(Connection conn = ConnectionFactory.getConnection()) {
+            conn.setAutoCommit(false);
+
+                try {
+                
+                    try(PreparedStatement stmt = conn.prepareStatement(sqlMove)){
+                        stmt.setInt(1, produto.getIdProduto());
+                        stmt.setInt(2, quantidade);
+                        stmt.executeUpdate();
+                    }
+
+                    boolean update;
+                    try(PreparedStatement stmt = conn.prepareStatement(sql)) {
+                        stmt.setInt(1, quantidade);
+                        stmt.setInt(2, produto.getIdProduto());
+                        update = stmt.executeUpdate() > 0;
+                    }
+
+                conn.commit();
+                return update;
+
+                } catch (SQLException e) {
+                    conn.rollback();
+                    throw e;
+                }
+            }  
+        }
+
+    public boolean adicionarQtd(Produto produto, int quantidade) throws SQLException {
+
+        String sqlMove = "INSERT INTO tb_sge_movimentacao(id_produto, tp_movimentacao, qt_movimentacao) VALUES (?, 'E', ?)";
+        String sql = "UPDATE tb_sge_produto SET qt_estoque_min = qt_estoque_min + ? WHERE id_produto = ?";
+
+        try(Connection conn = ConnectionFactory.getConnection()) {
+            conn.setAutoCommit(false);
+
+            try {
+
+                try(PreparedStatement stmt = conn.prepareStatement(sqlMove)) {
+                stmt.setInt(1, produto.getIdProduto());
+                stmt.setInt(2, quantidade);
+                stmt.executeUpdate();
+            }
+
+            boolean update;
+            try(PreparedStatement stmt = conn.prepareStatement(sql)) {
                 stmt.setInt(1, quantidade);
                 stmt.setInt(2, produto.getIdProduto());
-                return stmt.executeUpdate() > 0;
+                update = stmt.executeUpdate() > 0;
             }
+
+            conn.commit();
+            return update;
+
+
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+        }
     }
 }
