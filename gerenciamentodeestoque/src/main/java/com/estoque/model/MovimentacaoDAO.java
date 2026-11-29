@@ -34,7 +34,7 @@ public class MovimentacaoDAO {
     public List<Movimentacao> listarTodos() throws SQLException {
     List<Movimentacao> movimentacao = new ArrayList<>();
 
-    String sql = "SELECT * FROM vw_move_produto ORDER BY nm_produto";
+    String sql = "SELECT * FROM vw_move_produto";
 
                 try (Connection conn = ConnectionFactory.getConnection();
                     PreparedStatement ps = conn.prepareStatement(sql);
