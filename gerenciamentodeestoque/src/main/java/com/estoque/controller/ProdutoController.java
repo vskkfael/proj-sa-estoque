@@ -34,4 +34,12 @@ public class ProdutoController {
     public Produto buscarPorID(int idProduto) throws SQLException {
         return produtoDAO.buscarPorID(idProduto);
     }
+
+    public boolean removerQtd(Produto produto, int quantidade) throws SQLException {
+        return produtoDAO.removerQtd(produto, quantidade);
+    }
+
+    public boolean adicionarQtd(Produto produto, int quantidade) throws SQLException {
+        return produtoDAO.adicionarQtd(produto, quantidade);
+    }
 }
