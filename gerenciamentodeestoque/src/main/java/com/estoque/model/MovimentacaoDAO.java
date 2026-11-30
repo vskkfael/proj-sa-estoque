@@ -21,6 +21,7 @@ public class MovimentacaoDAO {
                 stmt.setString(2, movimentacao.getTpMovimentacao());
                 stmt.setInt(3, movimentacao.getQtMovimentacao());
                 stmt.setObject(4, movimentacao.getDtMovimentacao());
+
                 stmt.executeUpdate();
 
                 try(ResultSet rs = stmt.getGeneratedKeys()){
@@ -45,9 +46,9 @@ public class MovimentacaoDAO {
                         m.setIdMovimentacao(rs.getInt("id_movimentacao"));
                         m.setIdProduto(rs.getInt("id_produto"));
                         m.setNmProduto(rs.getString("nm_produto"));
-                        m.setValorTotal(rs.getInt("qt_estoque_min"));
                         m.setTpMovimentacao(rs.getString("tp_movimentacao"));
                         m.setQtMovimentacao(rs.getInt("qt_movimentacao"));
+                        m.setValorTotal(rs.getInt("qt_estoque_atual"));
                         m.setDtMovimentacao(rs.getObject("dt_movimentacao", LocalDateTime.class));
                         movimentacao.add(m);
                     }
@@ -100,7 +101,6 @@ public class MovimentacaoDAO {
                     m.setTpMovimentacao(rs.getString("tp_movimentacao"));
                     m.setQtMovimentacao(rs.getInt("qt_movimentacao"));
                     m.setDtMovimentacao(rs.getObject("dt_movimentacao", LocalDateTime.class));
-
                 }
             }
 

@@ -8,6 +8,7 @@ public class Produto {
     String razaoSocial;
     String nmProduto;
     Integer estoqueMin;
+    Integer estoqueAtual = estoqueMin;
     String situacao;
 
     public Produto(){
@@ -92,6 +93,14 @@ public class Produto {
 
     public void setRazaoSocial(String razaoSocial) {
         this.razaoSocial = razaoSocial;
+    }
+
+    public Integer getEstoqueAtual() {
+        return estoqueAtual;
+    }
+
+    public void setEstoqueAtual(Integer estoqueAtual) {
+        this.estoqueAtual = estoqueAtual;
     }
      
     @Override

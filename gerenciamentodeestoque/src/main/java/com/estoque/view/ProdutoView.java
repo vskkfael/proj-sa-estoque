@@ -1,23 +1,18 @@
 package com.estoque.view;
 
 import java.sql.SQLException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Scanner;
 
-import com.estoque.controller.MovimentacaoController;
 import com.estoque.controller.ProdutoController;
 import com.estoque.model.Produto;
 
 public class ProdutoView {
-    private final MovimentacaoController controllerMove;
     private final ProdutoController controller;
     private final Scanner scanner;
 
     public ProdutoView() {
         this.controller = new ProdutoController();
-        this.controllerMove = new MovimentacaoController();
         this.scanner = new Scanner(System.in, "UTF-8");
     }
 
@@ -190,9 +185,9 @@ public class ProdutoView {
         boolean sucesso = controller.adicionarQtd(produto, qtAdicionar);
 
         if(sucesso) {
-            System.out.println("Valor adicionado com sucesso!");
+            System.out.println("Quantidade adicionada com sucesso!");
         } else {
-            System.out.println("Erro ao adicionar valor!");
+            System.out.println("Erro ao adicionar quantidade desejada.");
         }
     }
 }

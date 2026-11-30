@@ -14,29 +14,43 @@ public class ProdutoDAO {
     public static void salvar(Produto produto) throws SQLException {
         String sql = "INSERT INTO TB_SGE_PRODUTO(id_categoria, id_fornecedor, nm_produto, qt_estoque_min) VALUES (?, ?, ?, ?)";
 
-        String sqlMove = "INSERT INTO TB_SGE_MOVIMENTACAO(id_produto, tp_movimentacao, qt_movimentacao) VALUES (?, 'E', ?)";
+        String sqlMove = "INSERT INTO TB_SGE_MOVIMENTACAO(id_produto, tp_movimentacao, qt_movimentacao, qt_estoque_atual) VALUES (?, 'E', ?, ?)";
 
-        try(Connection conn = ConnectionFactory.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
-                stmt.setInt(1, produto.getIdCategoria());
-                stmt.setInt(2, produto.getIdFornecedor());
-                stmt.setString(3, produto.getNmProduto());
-                stmt.setInt(4, produto.getEstoqueMin());
-                stmt.executeUpdate();
 
-                try(ResultSet rs = stmt.getGeneratedKeys()){
-                    if(rs.next()){
-                        produto.setIdProduto(rs.getInt(1));
-                    }
-                }
-            }
+        try(Connection conn = ConnectionFactory.getConnection()){
+            conn.setAutoCommit(false);
 
-            try(Connection conn = ConnectionFactory.getConnection();
-                PreparedStatement stmt = conn.prepareStatement(sqlMove)){
-                    stmt.setInt(1, produto.getIdProduto());
-                    stmt.setInt(2, produto.getEstoqueMin());
+            try{
+
+                try(PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+                    stmt.setInt(1, produto.getIdCategoria());
+                    stmt.setInt(2, produto.getIdFornecedor());
+                    stmt.setString(3, produto.getNmProduto());
+                    stmt.setInt(4, produto.getEstoqueMin());
                     stmt.executeUpdate();
+
+                        try(ResultSet rs = stmt.getGeneratedKeys()){
+                            if(rs.next()){
+                                produto.setIdProduto(rs.getInt(1));
+                            }
+                        }
                 }
+                        try(PreparedStatement stmt = conn.prepareStatement(sqlMove)){
+                            stmt.setInt(1, produto.getIdProduto());
+                            stmt.setInt(2, produto.getEstoqueMin());
+                            produto.setEstoqueAtual(produto.getEstoqueMin());
+                            stmt.setInt(3, produto.getEstoqueAtual());
+                            stmt.executeUpdate();
+                        }
+
+                    conn.commit();
+
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+        }
+            
     }
 
     public List<Produto> listarTodos() {
@@ -85,7 +99,9 @@ public class ProdutoDAO {
 
     public boolean excluir(int id) throws SQLException {
     String sqlQtd  = "SELECT qt_estoque_min FROM tb_sge_produto WHERE id_produto = ?";
+    
     String sqlMove = "INSERT INTO TB_SGE_MOVIMENTACAO(id_produto, tp_movimentacao, qt_movimentacao) VALUES (?, 'S', ?)";
+
     String sqlDel  = "DELETE FROM tb_sge_produto WHERE id_produto = ?";
 
     try (Connection conn = ConnectionFactory.getConnection()) {
@@ -99,7 +115,7 @@ public class ProdutoDAO {
                         conn.rollback();
                         return false;              // produto não existe
                     }
-                    quantidade = rs.getInt("qt_estoque_min");
+                    quantidade = rs.getInt("estoque_min");
                 }
             }
 
@@ -143,6 +159,7 @@ public class ProdutoDAO {
                     p.setRazaoSocial(rs.getString("razao_social"));
                     p.setNmProduto(rs.getString("nm_produto"));
                     p.setEstoqueMin(rs.getInt("estoque_atual"));
+                    p.setEstoqueAtual(rs.getInt("qt_estoque_atual"));
                     p.setSituacao(rs.getString("situacao"));
                 }
             }
@@ -151,70 +168,108 @@ public class ProdutoDAO {
         return p;
     }
 
-    public boolean removerQtd(Produto produto, int quantidade) throws SQLException {
+    public boolean adicionarQtd(Produto produto, int quantidade) throws SQLException {
+        if (quantidade <= 0) {
+            throw new SQLException("A quantidade deve ser maior que zero.");
+        }
 
-        String sqlMove = "INSERT INTO tb_sge_movimentacao(id_produto, tp_movimentacao, qt_movimentacao) VALUES (?, 'S', ?)";
-        String sql = "UPDATE tb_sge_produto SET qt_estoque_min = qt_estoque_min - ? WHERE id_produto = ?";
+        String sqlSaldo  = "SELECT qt_estoque_min FROM tb_sge_produto WHERE id_produto = ? FOR UPDATE";
 
-        try(Connection conn = ConnectionFactory.getConnection()) {
+        String sqlMove   = "INSERT INTO tb_sge_movimentacao(id_produto, tp_movimentacao, qt_movimentacao, qt_estoque_atual) VALUES (?, 'E', ?, ?)";
+        
+        String sqlUpdate = "UPDATE tb_sge_produto SET qt_estoque_min = ? WHERE id_produto = ?";
+
+        try (Connection conn = ConnectionFactory.getConnection()) {
             conn.setAutoCommit(false);
-
-                try {
-                
-                    try(PreparedStatement stmt = conn.prepareStatement(sqlMove)){
-                        stmt.setInt(1, produto.getIdProduto());
-                        stmt.setInt(2, quantidade);
-                        stmt.executeUpdate();
+            try {
+                int estoqueBanco;
+                try (PreparedStatement stmt = conn.prepareStatement(sqlSaldo)) {
+                    stmt.setInt(1, produto.getIdProduto());
+                    try (ResultSet rs = stmt.executeQuery()) {
+                        if (!rs.next()) {
+                            conn.rollback();
+                            return false;                  // produto não existe
+                        }
+                        estoqueBanco = rs.getInt("qt_estoque_min");
                     }
+                }
 
-                    boolean update;
-                    try(PreparedStatement stmt = conn.prepareStatement(sql)) {
-                        stmt.setInt(1, quantidade);
-                        stmt.setInt(2, produto.getIdProduto());
-                        update = stmt.executeUpdate() > 0;
-                    }
+                int novoEstoque = estoqueBanco + quantidade;
+
+                try (PreparedStatement stmt = conn.prepareStatement(sqlMove)) {
+                    stmt.setInt(1, produto.getIdProduto());
+                    stmt.setInt(2, quantidade);            // quanto entrou
+                    stmt.setInt(3, novoEstoque);           // saldo depois da entrada
+                    stmt.executeUpdate();
+                }
+
+                boolean update;
+                try (PreparedStatement stmt = conn.prepareStatement(sqlUpdate)) {
+                    stmt.setInt(1, novoEstoque);
+                    stmt.setInt(2, produto.getIdProduto());
+                    update = stmt.executeUpdate() > 0;
+                }
 
                 conn.commit();
                 return update;
-
-                } catch (SQLException e) {
-                    conn.rollback();
-                    throw e;
-                }
-            }  
-        }
-
-    public boolean adicionarQtd(Produto produto, int quantidade) throws SQLException {
-
-        String sqlMove = "INSERT INTO tb_sge_movimentacao(id_produto, tp_movimentacao, qt_movimentacao) VALUES (?, 'E', ?)";
-        String sql = "UPDATE tb_sge_produto SET qt_estoque_min = qt_estoque_min + ? WHERE id_produto = ?";
-
-        try(Connection conn = ConnectionFactory.getConnection()) {
-            conn.setAutoCommit(false);
-
-            try {
-
-                try(PreparedStatement stmt = conn.prepareStatement(sqlMove)) {
-                stmt.setInt(1, produto.getIdProduto());
-                stmt.setInt(2, quantidade);
-                stmt.executeUpdate();
-            }
-
-            boolean update;
-            try(PreparedStatement stmt = conn.prepareStatement(sql)) {
-                stmt.setInt(1, quantidade);
-                stmt.setInt(2, produto.getIdProduto());
-                update = stmt.executeUpdate() > 0;
-            }
-
-            conn.commit();
-            return update;
-
-
             } catch (SQLException e) {
                 conn.rollback();
                 throw e;
             }
         }
     }
+
+    public boolean removerQtd(Produto produto, int quantidade) throws SQLException {
+        if (quantidade <= 0) {
+        throw new SQLException("A quantidade deve ser maior que zero.");
+        }
+
+        String sqlSaldo  = "SELECT qt_estoque_min FROM tb_sge_produto WHERE id_produto = ? FOR UPDATE";
+
+        String sqlMove   = "INSERT INTO tb_sge_movimentacao(id_produto, tp_movimentacao, qt_movimentacao, qt_estoque_atual) VALUES (?, 'S', ?, ?)";
+
+        String sqlUpdate = "UPDATE tb_sge_produto SET qt_estoque_min = ? WHERE id_produto = ?";
+
+            try (Connection conn = ConnectionFactory.getConnection()) {
+                conn.setAutoCommit(false);
+                try {
+                    int estoqueBanco;
+                    try (PreparedStatement stmt = conn.prepareStatement(sqlSaldo)) {
+                        stmt.setInt(1, produto.getIdProduto());
+                        try (ResultSet rs = stmt.executeQuery()) {
+                            if (!rs.next()) {
+                                conn.rollback();
+                                return false;                  // produto não existe
+                            }
+                            estoqueBanco = rs.getInt("qt_estoque_min");
+                        }
+                    }
+
+                    if (quantidade > estoqueBanco) {
+                        throw new SQLException("Estoque insuficiente. Disponível: " + estoqueBanco);
+                    }
+                    int novoEstoque = estoqueBanco - quantidade;
+
+                    try (PreparedStatement stmt = conn.prepareStatement(sqlMove)) {
+                        stmt.setInt(1, produto.getIdProduto());
+                        stmt.setInt(2, quantidade);            // quanto saiu
+                        stmt.setInt(3, novoEstoque);           // saldo depois da saída
+                        stmt.executeUpdate();
+                    }
+
+                    boolean update;
+                    try (PreparedStatement stmt = conn.prepareStatement(sqlUpdate)) {
+                        stmt.setInt(1, novoEstoque);
+                        stmt.setInt(2, produto.getIdProduto());
+                        update = stmt.executeUpdate() > 0;
+                    }
+
+                    conn.commit();
+                    return update;
+                } catch (SQLException e) {
+                    conn.rollback();
+                    throw e;
+                }
+            }
+        }
 }
