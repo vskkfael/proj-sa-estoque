@@ -104,7 +104,7 @@ public class ProdutoView {
         System.out.print("Novo Fornecedor (" + produtoExistente.getIdFornecedor() + " - " + produtoExistente.getRazaoSocial() + "): ");
         entrada = scanner.nextLine().trim();
         int fornecedor = entrada.isEmpty() ? produtoExistente.getIdFornecedor() : Integer.parseInt(entrada);
-    
+
         System.out.print("Novo Produto (" + produtoExistente.getNmProduto() + "): ");
         entrada = scanner.nextLine().trim();
         String produto = entrada.isEmpty() ? produtoExistente.getNmProduto() : entrada;
@@ -114,7 +114,7 @@ public class ProdutoView {
         int estoqueMin = entrada.isEmpty() ? produtoExistente.getEstoqueMin() : Integer.parseInt(entrada);
 
 
-        boolean sucesso = controller.atualizarProduto(id, categoria, fornecedor, produto, estoqueMin);
+        boolean sucesso = controller.atualizarProduto(id, fornecedor, categoria, produto, estoqueMin);
         if(sucesso) {
             System.out.println("Produto atualizado com sucesso!");
         } else {

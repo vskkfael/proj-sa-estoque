@@ -86,14 +86,15 @@ public class ProdutoDAO {
     public boolean atualizar(Produto produto) throws SQLException {
         String sql = "UPDATE tb_sge_produto SET id_categoria = ?, id_fornecedor = ?, nm_produto = ?, qt_estoque_min = ? WHERE id_produto = ?";
 
-        try(Connection conn = ConnectionFactory.getConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql)){
-                stmt.setInt(1, produto.getIdCategoria()); // Foreign Key
-                stmt.setInt(2, produto.getIdFornecedor()); // Foreign Key
-                stmt.setString(3, produto.getNmProduto());
-                stmt.setInt(4, produto.getEstoqueMin());
-                stmt.setInt(5, produto.getIdProduto()); // Primary Key
-                return stmt.executeUpdate() > 0;
+        try(Connection conn = ConnectionFactory.getConnection()) {
+                try(PreparedStatement stmt = conn.prepareStatement(sql)){
+                    stmt.setInt(1, produto.getIdCategoria());
+                    stmt.setInt(2, produto.getIdFornecedor());
+                    stmt.setString(3, produto.getNmProduto());
+                    stmt.setInt(4, produto.getEstoqueMin());
+                    stmt.setInt(5, produto.getIdProduto());
+                    return stmt.executeUpdate() > 0;
+                }
         }
     }
 
@@ -115,7 +116,7 @@ public class ProdutoDAO {
                         conn.rollback();
                         return false;              // produto não existe
                     }
-                    quantidade = rs.getInt("estoque_min");
+                    quantidade = rs.getInt("qt_estoque_min");
                 }
             }
 
@@ -145,26 +146,33 @@ public class ProdutoDAO {
         
         String sql = "SELECT * FROM vw_produto_situacao WHERE id_produto = ?";
 
-        try(Connection conn = ConnectionFactory.getConnection();
-        PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, id);
+        try(Connection conn = ConnectionFactory.getConnection()) {
+            try {
+                
+                try(PreparedStatement stmt = conn.prepareStatement(sql)){
+                    stmt.setInt(1, id);
 
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    p = new Produto();
-                    p.setIdProduto(rs.getInt("id_produto"));
-                    p.setIdCategoria(rs.getInt("id_categoria"));
-                    p.setNmCategoria(rs.getString("nm_categoria"));
-                    p.setIdFornecedor(rs.getInt("id_fornecedor"));
-                    p.setRazaoSocial(rs.getString("razao_social"));
-                    p.setNmProduto(rs.getString("nm_produto"));
-                    p.setEstoqueMin(rs.getInt("estoque_atual"));
-                    p.setEstoqueAtual(rs.getInt("qt_estoque_atual"));
-                    p.setSituacao(rs.getString("situacao"));
+                    try (ResultSet rs = stmt.executeQuery()) {
+                        if (rs.next()) {
+                            p = new Produto();
+                            p.setIdProduto(rs.getInt("id_produto"));
+                            p.setIdCategoria(rs.getInt("id_categoria"));
+                            p.setNmCategoria(rs.getString("nm_categoria"));
+                            p.setIdFornecedor(rs.getInt("id_fornecedor"));
+                            p.setRazaoSocial(rs.getString("razao_social"));
+                            p.setNmProduto(rs.getString("nm_produto"));
+                            p.setEstoqueMin(rs.getInt("estoque_atual"));
+                            p.setSituacao(rs.getString("situacao"));
+                        }
+                    }
                 }
-            }
 
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
         }
+        
         return p;
     }
 
