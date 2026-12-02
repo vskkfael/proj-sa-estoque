@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +15,7 @@ public class ProdutoDAO {
     public static void salvar(Produto produto) throws SQLException {
         String sql = "INSERT INTO TB_SGE_PRODUTO(id_categoria, id_fornecedor, nm_produto, qt_estoque_min) VALUES (?, ?, ?, ?)";
 
-        String sqlMove = "INSERT INTO TB_SGE_MOVIMENTACAO(id_produto, tp_movimentacao, qt_movimentacao, qt_estoque_atual) VALUES (?, 'E', ?, ?)";
+        String sqlMove = "INSERT INTO TB_SGE_MOVIMENTACAO(id_produto, qt_movimentacao, qt_estoque_atual) VALUES (?, ?, ?)";
 
 
         try(Connection conn = ConnectionFactory.getConnection()){
@@ -141,16 +142,16 @@ public class ProdutoDAO {
     }
 }
            
-    public Produto buscarPorID(int id) throws SQLException {
+    public Produto buscarPorProduto(String nomeProduto) throws SQLException {
         Produto p = null;
         
-        String sql = "SELECT * FROM vw_produto_situacao WHERE id_produto = ?";
+        String sql = "SELECT * FROM vw_produto_situacao WHERE nm_produto LIKE ?";
 
         try(Connection conn = ConnectionFactory.getConnection()) {
             try {
-                
+                conn.setAutoCommit(false);
                 try(PreparedStatement stmt = conn.prepareStatement(sql)){
-                    stmt.setInt(1, id);
+                    stmt.setString(1, nomeProduto);
 
                     try (ResultSet rs = stmt.executeQuery()) {
                         if (rs.next()) {
@@ -166,6 +167,8 @@ public class ProdutoDAO {
                         }
                     }
                 }
+
+                conn.commit();
 
             } catch (SQLException e) {
                 conn.rollback();
@@ -183,7 +186,7 @@ public class ProdutoDAO {
 
         String sqlSaldo  = "SELECT qt_estoque_min FROM tb_sge_produto WHERE id_produto = ? FOR UPDATE";
 
-        String sqlMove   = "INSERT INTO tb_sge_movimentacao(id_produto, tp_movimentacao, qt_movimentacao, qt_estoque_atual) VALUES (?, 'E', ?, ?)";
+        String sqlMove   = "INSERT INTO tb_sge_movimentacao(id_produto, qt_movimentacao, qt_estoque_atual) VALUES (?, ?, ?)";
         
         String sqlUpdate = "UPDATE tb_sge_produto SET qt_estoque_min = ? WHERE id_produto = ?";
 
@@ -280,4 +283,31 @@ public class ProdutoDAO {
                 }
             }
         }
+
+        public Produto buscarPorID(int id) throws SQLException {
+        Produto p = null;
+        
+        String sql = "SELECT * FROM vw_buscar_id WHERE nm_produto = ?";
+
+        try(Connection conn = ConnectionFactory.getConnection();
+        PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    p = new Produto();
+                    p.setIdProduto(rs.getInt("id_produto"));
+                    p.setIdCategoria(rs.getInt("id_categoria"));
+                    p.setNmCategoria(rs.getString("nm_categoria"));
+                    p.setIdFornecedor(rs.getInt("id_fornecedor"));
+                    p.setRazaoSocial(rs.getString("razao_social"));
+                    p.setNmProduto(rs.getString("nm_produto"));
+                    p.setEstoqueMin(rs.getInt("estoque_atual"));
+                    p.setSituacao(rs.getString("situacao"));
+                }
+            }
+
+        }
+        return p;
+    }
 }

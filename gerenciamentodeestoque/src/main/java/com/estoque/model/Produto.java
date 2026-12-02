@@ -1,8 +1,13 @@
 package com.estoque.model;
 
+import java.time.LocalDateTime;
+
 public class Produto {
     Integer idProduto;
     Integer idCategoria;
+    Integer idMovimentacao;
+    String tpMovimentacao;
+    LocalDateTime dtMovimentacao;
     String nmCategoria;
     Integer idFornecedor;
     String razaoSocial;
@@ -102,7 +107,33 @@ public class Produto {
     public void setEstoqueAtual(Integer estoqueAtual) {
         this.estoqueAtual = estoqueAtual;
     }
+
+    public LocalDateTime getDtMovimentacao() {
+        return dtMovimentacao;
+    }
+
+    public void setDtMovimentacao(LocalDateTime dtMovimentacao) {
+        this.dtMovimentacao = dtMovimentacao;
+    }
+
+    
      
+    public Integer getIdMovimentacao() {
+        return idMovimentacao;
+    }
+
+    public void setIdMovimentacao(Integer idMovimentacao) {
+        this.idMovimentacao = idMovimentacao;
+    }
+
+    public String getTpMovimentacao() {
+        return tpMovimentacao;
+    }
+
+    public void setTpMovimentacao(String tpMovimentacao) {
+        this.tpMovimentacao = tpMovimentacao;
+    }
+
     @Override
     public String toString() {
         return String.format("ID: %-2d | Categoria: %-5.60s |  Fornecedor: %-5.60s | Produto: %-5.80s | Quantidade: %-2d | Situação: %-5.15s", idProduto, nmCategoria, razaoSocial, nmProduto, estoqueMin, situacao);

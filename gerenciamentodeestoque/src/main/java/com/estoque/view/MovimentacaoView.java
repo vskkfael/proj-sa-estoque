@@ -7,6 +7,7 @@ import java.util.Scanner;
 
 import com.estoque.controller.MovimentacaoController;
 import com.estoque.model.Movimentacao;
+import com.estoque.model.Produto;
 
 public class MovimentacaoView {
 
@@ -25,7 +26,7 @@ public class MovimentacaoView {
             System.out.println("\n========== GERENCIADOR DE MOVIMENTAÇÕES ==========");
                 System.out.println("1. Ver Movimentações");
                 System.out.println("2. Excluir Movimentação");
-                System.out.println("3. Buscar por ID");
+                System.out.println("3. Buscar por Nome");
                 System.out.println("0. Sair");
                 System.out.print("Escolha uma opção: ");
         
@@ -34,7 +35,7 @@ public class MovimentacaoView {
                 switch (opcao) {
                     case 1 -> listar();
                     case 2 -> excluir();
-                    case 3 -> buscarId(opcao);
+                    case 3 -> buscarPorNome();
                     case 0 -> System.out.println("Saindo do sistema...");
                     default -> System.out.println("Opção inválida! Tente novamente!");
                 }
@@ -140,5 +141,19 @@ public class MovimentacaoView {
         }
         
         controller.buscarPorID(idBusca);
+    }
+
+    public void buscarPorNome() throws SQLException {
+    System.out.println("\n--- Buscar por Produto---");
+    System.out.print("Informe o produto que deseja consultar: ");
+    String produtoString = scanner.nextLine();
+
+    List<Produto> sucessoBusca = controller.buscarPorProduto(produtoString);
+
+        if(sucessoBusca == null){
+            System.out.println("Produto informado não existe!");
+        } else {
+            sucessoBusca.forEach(System.out::println);
+        }
     }
 }

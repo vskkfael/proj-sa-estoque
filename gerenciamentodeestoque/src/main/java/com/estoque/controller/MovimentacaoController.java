@@ -6,6 +6,7 @@ import java.util.List;
 
 import com.estoque.model.Movimentacao;
 import com.estoque.model.MovimentacaoDAO;
+import com.estoque.model.Produto;
 
 public class MovimentacaoController {
     private final MovimentacaoDAO movimentacaoDAO;
@@ -34,5 +35,9 @@ public class MovimentacaoController {
 
     public Movimentacao buscarPorID(int idMovimentacao) throws SQLException {
         return movimentacaoDAO.buscarPorID(idMovimentacao);
+    }
+
+    public List<Produto> buscarPorProduto(String nmProduto) throws SQLException {
+        return movimentacaoDAO.buscarPorProduto(nmProduto);
     }
 }

@@ -87,6 +87,6 @@ public class Movimentacao {
 
     @Override
     public String toString() {
-        return String.format("ID: %-2d | Produto: %-5.60s | Tipo: %-2s | Quantidade: %-2d | Estoque Atual: %-2d | Data: %-5.20s", idMovimentacao, nmProduto, tpMovimentacao, qtMovimentacao, valorTotal, dtMovimentacao);
+        return String.format("ID: %-2d | Produto: %-5.60s | Tipo: %-5.10s | Quantidade: %-2d | Estoque Atual: %-2d | Data: %-5.20s", idMovimentacao, nmProduto, tpMovimentacao, qtMovimentacao, valorTotal, dtMovimentacao);
     }
 }

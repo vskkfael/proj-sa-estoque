@@ -25,7 +25,7 @@ public class ProdutoView {
                 System.out.println("2. Listar Produtos");
                 System.out.println("3. Atualizar Produtos");
                 System.out.println("4. Excluir Produto");
-                System.out.println("5. Buscar por ID");
+                System.out.println("5. Buscar por Nome");
             System.out.println("========== MÉTODOS ==========");
                 System.out.println("6. Adicionar Quantidades");
                 System.out.println("7. Remover Quantidades");
@@ -39,7 +39,7 @@ public class ProdutoView {
                     case 2 -> listar();
                     case 3 -> atualizar();
                     case 4 -> excluir();
-                    case 5 -> buscarId(opcao);
+                    case 5 -> buscarPorNome();
 
                     case 6 -> adicionarQtd();
                     case 7 -> removerQtd();
@@ -86,16 +86,16 @@ public class ProdutoView {
    public void atualizar() throws SQLException {
         System.out.println("\n--- Atualizar Produto ---");
 
-        int id;
+        String nmProduto;
         try {
-            System.out.print("Informe o ID do produto a atualizar: ");
-            id = Integer.parseInt(scanner.nextLine().trim());
+            System.out.print("Informe o nome do produto a atualizar: ");
+            nmProduto = scanner.nextLine().trim();
         } catch (NumberFormatException e) {
             System.out.println("ID inválido. Digite apenas números.");
             return;
         }
 
-        Produto produtoExistente = controller.buscarPorID(id);
+        Produto produtoExistente = controller.buscarPorProduto(nmProduto);
 
         System.out.print("Nova Categoria (" + produtoExistente.getIdCategoria() + " - " + produtoExistente.getNmCategoria() + "): ");
         String entrada = scanner.nextLine().trim();
@@ -114,7 +114,7 @@ public class ProdutoView {
         int estoqueMin = entrada.isEmpty() ? produtoExistente.getEstoqueMin() : Integer.parseInt(entrada);
 
 
-        boolean sucesso = controller.atualizarProduto(id, fornecedor, categoria, produto, estoqueMin);
+        boolean sucesso = controller.atualizarProduto(fornecedor, categoria, produto, estoqueMin);
         if(sucesso) {
             System.out.println("Produto atualizado com sucesso!");
         } else {
@@ -135,20 +135,20 @@ public class ProdutoView {
         }
     }
 
-    public void buscarId(int id) throws SQLException {
-    System.out.println("\n--- Buscar por ID---");
-    System.out.print("Informe o ID que deseja consultar: ");
-    int idBusca = Integer.parseInt(scanner.nextLine());
+    public void buscarPorNome() throws SQLException {
+    System.out.println("\n--- Buscar por Produto---");
+    System.out.print("Informe o nome que deseja consultar: ");
+    String produtoString = scanner.nextLine();
 
-    Produto sucessoBusca = controller.buscarPorID(idBusca);
+    Produto sucessoBusca = controller.buscarPorProduto(produtoString);
 
         if(sucessoBusca == null){
-            System.out.println("ID informado não existe!");
+            System.out.println("Produto informado não existe!");
         } else {
             System.out.println(sucessoBusca);
         }
         
-        controller.buscarPorID(idBusca);
+        controller.buscarPorProduto(produtoString);
     }
 
     public void removerQtd() throws SQLException {
