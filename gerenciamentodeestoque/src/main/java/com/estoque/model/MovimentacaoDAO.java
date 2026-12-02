@@ -13,14 +13,12 @@ import com.estoque.util.ConnectionFactory;
 
 public class MovimentacaoDAO {
     public static void salvar(Movimentacao movimentacao) throws SQLException {
-        String sql = "INSERT INTO tb_sge_movimentacao(id_produto, tp_movimentacao, qt_movimentacao, dt_movimentacao) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO tb_sge_movimentacao(id_produto, qt_movimentacao) VALUES (?, ?)";
 
         try(Connection conn = ConnectionFactory.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
                 stmt.setInt(1, movimentacao.getIdProduto());
-                stmt.setString(2, movimentacao.getTpMovimentacao());
-                stmt.setInt(3, movimentacao.getQtMovimentacao());
-                stmt.setObject(4, movimentacao.getDtMovimentacao());
+                stmt.setInt(2, movimentacao.getQtMovimentacao());
 
                 stmt.executeUpdate();
 

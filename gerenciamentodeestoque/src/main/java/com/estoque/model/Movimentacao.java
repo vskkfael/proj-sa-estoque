@@ -31,6 +31,13 @@ public class Movimentacao {
         this.dtMovimentacao = dtMovimentacao;
     }
 
+    
+
+    public Movimentacao(Integer idProduto, Integer qtMovimentacao) {
+        this.idProduto = idProduto;
+        this.qtMovimentacao = qtMovimentacao;
+    }
+
     public Integer getIdMovimentacao() {
         return idMovimentacao;
     }

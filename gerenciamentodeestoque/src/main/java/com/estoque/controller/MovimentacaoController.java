@@ -14,8 +14,8 @@ public class MovimentacaoController {
         this.movimentacaoDAO = new MovimentacaoDAO();
     }
 
-    public void cadastrarMovimentacao(int idProduto, String tpMovimentacao, int qtMovimentacao, LocalDateTime dtMovimentacao) throws SQLException {
-        Movimentacao movimentacao = new Movimentacao(idProduto, tpMovimentacao, qtMovimentacao, dtMovimentacao);
+    public void cadastrarMovimentacao(int idProduto, int qtMovimentacao) throws SQLException {
+        Movimentacao movimentacao = new Movimentacao(idProduto, qtMovimentacao);
         MovimentacaoDAO.salvar(movimentacao);
     }
 

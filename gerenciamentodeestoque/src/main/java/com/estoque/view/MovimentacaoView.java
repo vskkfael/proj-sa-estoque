@@ -46,6 +46,7 @@ public class MovimentacaoView {
         }
    }
 
+   // Método para cadastro das Movimentações
    public void cadastrar() throws SQLException {
         System.out.println("\n--- Cadastrar Movimentação ---");
 
@@ -55,21 +56,17 @@ public class MovimentacaoView {
         System.out.println("Quantidade: ");
         int qtMove = Integer.parseInt(scanner.nextLine());
         
-        LocalDateTime dtMove = LocalDateTime.now();
-
-        String tpChar;
-        if(true){
-            tpChar = "E";
-        }
-        
-        controller.cadastrarMovimentacao(produto, tpChar, qtMove, dtMove);
+        // Cadastro de movimentação apenas para o Produto e a Quantidade, pois o resto é realizado no Banco de Dados
+        controller.cadastrarMovimentacao(produto, qtMove);
         System.out.println("Movimentacao cadastrada com sucesso!");
    }
 
+   // Lista todas a movimentações
    public void listar() throws SQLException {
         System.out.println("\n--- Lista de Movimentações ---");
         List<Movimentacao> move = controller.listarMovimentacao();
 
+        // Condicional para verificar se está vazio ou não
         if (move.isEmpty()) {
             System.out.println("Não há nenhuma movimentação.");
         } else {
@@ -77,6 +74,7 @@ public class MovimentacaoView {
         }
    }
 
+   // Atualiza a Movimentação
    public void atualizar() throws SQLException {
         System.out.println("\n--- Atualizar Movimentação ---");
 
