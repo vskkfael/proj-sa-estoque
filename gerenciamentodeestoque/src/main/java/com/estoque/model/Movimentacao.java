@@ -4,8 +4,10 @@ import java.time.LocalDateTime;
 
 public class Movimentacao {
     Integer idMovimentacao;
+    String razaoSocial;
     Integer idProduto;
     String nmProduto;
+    String nmCategoria;
     Integer valorTotal;
     String tpMovimentacao;
     Integer qtMovimentacao;
@@ -83,6 +85,23 @@ public class Movimentacao {
 
     public void setValorTotal(Integer valorTotal) {
         this.valorTotal = valorTotal;
+    }
+
+
+    public String getRazaoSocial() {
+        return razaoSocial;
+    }
+
+    public void setRazaoSocial(String razaoSocial) {
+        this.razaoSocial = razaoSocial;
+    }
+
+    public String getNmCategoria() {
+        return nmCategoria;
+    }
+
+    public void setNmCategoria(String nmCategoria) {
+        this.nmCategoria = nmCategoria;
     }
 
     @Override

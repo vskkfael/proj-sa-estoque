@@ -37,7 +37,7 @@ public class MovimentacaoController {
         return movimentacaoDAO.buscarPorID(idMovimentacao);
     }
 
-    public List<Produto> buscarPorProduto(String nmProduto) throws SQLException {
+    public List<Movimentacao> buscarPorProduto(String nmProduto) throws SQLException {
         return movimentacaoDAO.buscarPorProduto(nmProduto);
     }
 }

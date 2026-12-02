@@ -110,8 +110,8 @@ public class MovimentacaoDAO {
         return m;
     }
 
-    public List<Produto> buscarPorProduto(String nome) throws SQLException {
-        List<Produto> produto = new ArrayList<>();
+    public List<Movimentacao> buscarPorProduto(String nome) throws SQLException {
+        List<Movimentacao> move = new ArrayList<>();
         
         String sql = "SELECT * FROM vw_move_produto WHERE nm_produto LIKE ? ";
 
@@ -124,18 +124,17 @@ public class MovimentacaoDAO {
 
                     try (ResultSet rs = stmt.executeQuery()) {
                         while (rs.next()) {
-                            Produto p = new Produto();
-                            p.setIdMovimentacao(rs.getInt("id_movimentacao"));
-                            p.setRazaoSocial(rs.getString("razao_social"));
-                            p.setIdProduto(rs.getInt("id_produto"));
-                            p.setNmCategoria(rs.getString("nm_categoria"));
-                            p.setNmProduto(rs.getString("nm_produto"));
-                            p.setTpMovimentacao(rs.getString("tp_movimentacao"));
-                            p.setEstoqueMin(rs.getInt("qt_movimentacao"));
-                            p.setDtMovimentacao(rs.getObject("dt_movimentacao" , LocalDateTime.class));
-                            p.setEstoqueAtual(rs.getInt("qt_estoque_atual"));
-                            p.setSituacao(rs.getString("situacao"));
-                            produto.add(p);
+                            Movimentacao m = new Movimentacao();
+                            m.setIdMovimentacao(rs.getInt("id_movimentacao"));
+                            m.setRazaoSocial(rs.getString("razao_social"));
+                            m.setIdProduto(rs.getInt("id_produto"));
+                            m.setNmCategoria(rs.getString("nm_categoria"));
+                            m.setNmProduto(rs.getString("nm_produto"));
+                            m.setTpMovimentacao(rs.getString("tp_movimentacao"));
+                            m.setQtMovimentacao(rs.getInt("qt_movimentacao"));
+                            m.setDtMovimentacao(rs.getObject("dt_movimentacao" , LocalDateTime.class));
+                            m.setValorTotal(rs.getInt("qt_estoque_atual"));
+                            move.add(m);
                         }
                     }
                 }
@@ -144,7 +143,7 @@ public class MovimentacaoDAO {
                 conn.rollback();
                 throw e;
             }
-            return produto;
+            return move;
         }
     }
 }

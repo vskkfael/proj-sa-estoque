@@ -148,7 +148,7 @@ public class MovimentacaoView {
     System.out.print("Informe o produto que deseja consultar: ");
     String produtoString = scanner.nextLine();
 
-    List<Produto> sucessoBusca = controller.buscarPorProduto(produtoString);
+    List<Movimentacao> sucessoBusca = controller.buscarPorProduto(produtoString);
 
         if(sucessoBusca == null){
             System.out.println("Produto informado não existe!");

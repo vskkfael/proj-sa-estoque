@@ -9,10 +9,14 @@ import com.estoque.model.Produto;
 
 public class ProdutoView {
     private final ProdutoController controller;
+    private final FornecedorView fornecedorView;
+    private final CategoriaView categoriaView;
     private final Scanner scanner;
 
     public ProdutoView() {
         this.controller = new ProdutoController();
+        this.categoriaView = new CategoriaView();
+        this.fornecedorView = new FornecedorView();
         this.scanner = new Scanner(System.in, "UTF-8");
     }
 
@@ -56,20 +60,23 @@ public class ProdutoView {
 
    public void cadastrar() throws SQLException {
         System.out.println("\n--- Cadastrar Produto ---");
-        System.out.print("Categoria: ");
+
+        categoriaView.listar();
+        System.out.print("\nCategoria: ");
         int categoria = Integer.parseInt(scanner.nextLine());
 
-        System.out.print("Fornecedor: ");
+        fornecedorView.listar();
+        System.out.print("\nFornecedor: ");
         int fornecedor = Integer.parseInt(scanner.nextLine());
 
-        System.out.print("Produto: ");
+        System.out.print("\nProduto: ");
         String produto = scanner.nextLine();
 
         System.out.print("Quantidade: ");
         int quantidade = Integer.parseInt(scanner.nextLine());
 
         controller.cadastrarProduto(categoria, fornecedor, produto, quantidade);
-        System.out.println("Produto cadastrado com sucesso!");
+        System.out.println("\nProduto cadastrado com sucesso!");
    }
 
    public void listar() throws SQLException {

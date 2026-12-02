@@ -151,7 +151,7 @@ public class ProdutoDAO {
             try {
                 conn.setAutoCommit(false);
                 try(PreparedStatement stmt = conn.prepareStatement(sql)){
-                    stmt.setString(1, nomeProduto);
+                    stmt.setString(1, "%" + nomeProduto + "%");
 
                     try (ResultSet rs = stmt.executeQuery()) {
                         if (rs.next()) {
