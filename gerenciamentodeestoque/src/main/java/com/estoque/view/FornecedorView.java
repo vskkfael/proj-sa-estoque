@@ -21,12 +21,12 @@ public class FornecedorView {
 
         while (opcao != 0) {
             System.out.println("\n========== GERENCIADOR DE FORNECEDORES ==========");
-                System.out.println("1. Cadastrar Fornecedor");
-                System.out.println("2. Listar Fornecedor");
-                System.out.println("3. Atualizar Fornecedor");
-                System.out.println("4. Excluir Fornecedor");
-                System.out.println("5. Buscar por CNPJ");
-                System.out.println("0. Sair");
+                System.out.println("1 - Cadastrar Fornecedor");
+                System.out.println("2 - Listar Fornecedor");
+                System.out.println("3 - Atualizar Fornecedor");
+                System.out.println("4 - Excluir Fornecedor");
+                System.out.println("5 - Buscar por CNPJ");
+                System.out.println("0 - Sair");
                 System.out.print("Escolha uma opção: ");
         
         try {

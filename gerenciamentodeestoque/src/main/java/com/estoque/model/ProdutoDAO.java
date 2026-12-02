@@ -142,28 +142,30 @@ public class ProdutoDAO {
     }
 }
            
-    public Produto buscarPorProduto(String nomeProduto) throws SQLException {
-        Produto p = null;
+    public List<Produto> buscarPorProduto(String nome) throws SQLException {
+        List<Produto> produto = new ArrayList<>();
         
-        String sql = "SELECT * FROM vw_produto_situacao WHERE nm_produto LIKE ?";
+        String sql = "SELECT * FROM vw_move_produto WHERE nm_produto LIKE ? GROUP BY nm_produto";
 
         try(Connection conn = ConnectionFactory.getConnection()) {
             try {
                 conn.setAutoCommit(false);
                 try(PreparedStatement stmt = conn.prepareStatement(sql)){
-                    stmt.setString(1, "%" + nomeProduto + "%");
+                    stmt.setString(1, "%" + nome + "%");
 
                     try (ResultSet rs = stmt.executeQuery()) {
-                        if (rs.next()) {
-                            p = new Produto();
-                            p.setIdProduto(rs.getInt("id_produto"));
-                            p.setIdCategoria(rs.getInt("id_categoria"));
-                            p.setNmCategoria(rs.getString("nm_categoria"));
-                            p.setIdFornecedor(rs.getInt("id_fornecedor"));
+                         while (rs.next()) {
+                            Produto p = new Produto();
+                            p.setIdMovimentacao(rs.getInt("id_movimentacao"));
                             p.setRazaoSocial(rs.getString("razao_social"));
+                            p.setIdProduto(rs.getInt("id_produto"));
+                            p.setNmCategoria(rs.getString("nm_categoria"));
                             p.setNmProduto(rs.getString("nm_produto"));
-                            p.setEstoqueMin(rs.getInt("estoque_atual"));
+                            p.setEstoqueMin(rs.getInt("qt_movimentacao"));
+                            p.setDtMovimentacao(rs.getObject("dt_movimentacao" , LocalDateTime.class));
+                            p.setEstoqueAtual(rs.getInt("qt_estoque_atual"));
                             p.setSituacao(rs.getString("situacao"));
+                            produto.add(p);
                         }
                     }
                 }
@@ -176,7 +178,7 @@ public class ProdutoDAO {
             }
         }
         
-        return p;
+        return produto;
     }
 
     public boolean adicionarQtd(Produto produto, int quantidade) throws SQLException {
@@ -287,7 +289,7 @@ public class ProdutoDAO {
         public Produto buscarPorID(int id) throws SQLException {
         Produto p = null;
         
-        String sql = "SELECT * FROM vw_buscar_id WHERE nm_produto = ?";
+        String sql = "SELECT * FROM vw_produto_situacao WHERE id_produto = ?";
 
         try(Connection conn = ConnectionFactory.getConnection();
         PreparedStatement stmt = conn.prepareStatement(sql)) {

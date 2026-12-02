@@ -22,8 +22,8 @@ public class ProdutoController {
         return produtoDAO.listarTodos();
     }
 
-    public boolean atualizarProduto(int idCategoria, int idFornecedor, String nmProduto, int estoqueMin) throws SQLException {
-        Produto produto = new Produto(idCategoria, idFornecedor, nmProduto, estoqueMin);
+    public boolean atualizarProduto(int idProduto, int idCategoria, int idFornecedor, String nmProduto, int estoqueMin) throws SQLException {
+        Produto produto = new Produto(idProduto, idCategoria, idFornecedor, nmProduto, estoqueMin);
         return produtoDAO.atualizar(produto);
     }
 
@@ -31,7 +31,7 @@ public class ProdutoController {
         return produtoDAO.excluir(idProduto);
     }
 
-    public Produto buscarPorProduto(String nome) throws SQLException {
+    public List<Produto> buscarPorProduto(String nome) throws SQLException {
         return produtoDAO.buscarPorProduto(nome);
     }
 

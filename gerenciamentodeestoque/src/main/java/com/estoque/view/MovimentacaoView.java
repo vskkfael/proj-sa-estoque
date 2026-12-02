@@ -7,7 +7,6 @@ import java.util.Scanner;
 
 import com.estoque.controller.MovimentacaoController;
 import com.estoque.model.Movimentacao;
-import com.estoque.model.Produto;
 
 public class MovimentacaoView {
 
@@ -24,10 +23,10 @@ public class MovimentacaoView {
 
         while (opcao != 0) {
             System.out.println("\n========== GERENCIADOR DE MOVIMENTAÇÕES ==========");
-                System.out.println("1. Ver Movimentações");
-                System.out.println("2. Excluir Movimentação");
-                System.out.println("3. Buscar por Nome");
-                System.out.println("0. Sair");
+                System.out.println("1 - Ver Movimentações");
+                System.out.println("2 - Excluir Movimentação");
+                System.out.println("3 - Buscar por Nome");
+                System.out.println("0 - Sair");
                 System.out.print("Escolha uma opção: ");
         
         try {

@@ -21,7 +21,9 @@ public class LandingPage {
             int opcao = -1;
 
             while (opcao != 0) {
-            System.out.println("\n========== MENU ==========");
+            System.out.println("\n╔════════════════════════════════════════╗");
+            System.out.println("║     GERENCIAMENTO DE ESTOQUE - MENU    ║");
+            System.out.println("╚════════════════════════════════════════╝");
                 System.out.println("1. Fornecedor");
                 System.out.println("2. Categoria");
                 System.out.println("3. Produto");

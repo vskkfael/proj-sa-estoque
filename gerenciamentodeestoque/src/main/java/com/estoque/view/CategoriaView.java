@@ -21,12 +21,12 @@ public class CategoriaView {
 
         while (opcao != 0) {
             System.out.println("\n========== GERENCIADOR DE CATEGORIAS ==========");
-                System.out.println("1. Cadastrar Categoria");
-                System.out.println("2. Listar Categoria");
-                System.out.println("3. Atualizar Categoria");
-                System.out.println("4. Excluir Categoria");
-                System.out.println("5. Buscar por ID");
-                System.out.println("0. Sair");
+                System.out.println("1 - Cadastrar Categoria");
+                System.out.println("2 - Listar Categoria");
+                System.out.println("3 - Atualizar Categoria");
+                System.out.println("4 - Excluir Categoria");
+                System.out.println("5 - Buscar por ID");
+                System.out.println("0 - Sair");
                 System.out.print("Escolha uma opção: ");
         
         try {

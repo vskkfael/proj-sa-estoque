@@ -6,7 +6,6 @@ import java.util.List;
 
 import com.estoque.model.Movimentacao;
 import com.estoque.model.MovimentacaoDAO;
-import com.estoque.model.Produto;
 
 public class MovimentacaoController {
     private final MovimentacaoDAO movimentacaoDAO;
